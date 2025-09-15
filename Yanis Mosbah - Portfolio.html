@@ -1,0 +1,616 @@
+﻿<!DOCTYPE html>
+<!-- saved from url=(0043)https://classy-basbousa-55df2d.netlify.app/ -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yanis Mosbah - Portfolio</title>
+    <link rel="stylesheet" href="./Yanis Mosbah - Portfolio_files/yanissecours26">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .about-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .project-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .experience-card {
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-form .form-control {
+            border-radius: 0;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            padding-left: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form .form-control:focus {
+            box-shadow: none;
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://classy-basbousa-55df2d.netlify.app/#">Yanis Mosbah</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#apropos">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#competences">Compétences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#projets">Projets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#experience">Expérience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://classy-basbousa-55df2d.netlify.app/#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <h1>Yanis Mosbah</h1>
+            <p>Chef de groupe de création multimédia</p>
+            <a href="https://classy-basbousa-55df2d.netlify.app/#contact" class="btn btn-primary btn-lg me-2">Me contacter</a>
+            <button id="downloadCV" class="btn btn-outline-light btn-lg">Télécharger mon CV</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-5">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-4">
+                                    </div>
+                <div class="col-lg-8">
+                    <p class="lead">Je suis un passionné de création multimédia avec une approche dynamique et collaborative.</p>
+                    <p>Né le 26 octobre 2007 à Nice, je suis actuellement en préparation de mon baccalauréat. Mon parcours académique et mes expériences m'ont permis de développer une expertise en gestion de projets multimédias et un sens aigu du travail en équipe.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><strong>Email :</strong> Yanis.secours26@gmail.com</li>
+                                <li><strong>Téléphone :</strong> 07 83 02 16 47</li>
+                                <li><strong>Ville :</strong> Nice, France</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><strong>Disponibilité :</strong> Flexible</li>
+                                <li><strong>Permis :</strong> B (véhicule personnel)</li>
+                                <li><strong>Nationalité :</strong> Française</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="competences" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Mes compétences</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Création multimédia</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Leadership d'équipe</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Communication</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Espagnol (B2)</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Anglais (B1)</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Gestion de projet</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-12">
+                    <h3 class="mb-4">Atouts personnels</h3>
+                    <div class="d-flex flex-wrap">
+                        <span class="badge bg-primary me-2 mb-2 p-2">Généreux</span>
+                        <span class="badge bg-primary me-2 mb-2 p-2">Bavard</span>
+                        <span class="badge bg-primary me-2 mb-2 p-2">Dynamique</span>
+                        <span class="badge bg-primary me-2 mb-2 p-2">Travail en équipe</span>
+                        <span class="badge bg-primary me-2 mb-2 p-2">Créatif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Projects Section -->
+    <section id="projects" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mes projets</h2>
+                <p>Quelques-unes de mes r alisations</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="https://app.luminpdf.com/viewer/68c29370d47081e5aa1b8379" class="project-img card-img-top" alt="Projet multim dia">
+                        <div class="card-body">
+                            <h5 class="card-title">TP 1 Angry Bird</h5>
+                            <p class="card-text">Cr ation d'un projet multim dia complet durant ma scolarit  au coll ge Saint Joseph.</p>
+                            <a href="https://docs.google.com/document/d/19bTctcsWmoJRt7bVwwQePMNy3HXMcBkP2AJzCnh06jo/edit?tab=t.0" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="project-img card-img-top" alt="Projet design">
+                        <div class="card-body">
+                            <h5 class="card-title">TP Portfolio</h5>
+                            <p class="card-text">R daction et design de supports visuels pour des  v nements scolaires.</p>
+                            <a href="https://docs.google.com/document/d/1MuoM42yi7laJ6mg-OcXPLlxhjMl8jfbYqIKRdVwOiOE/edit?tab=t.0" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="project-img card-img-top" alt="Projet  quipe">
+                        <div class="card-body">
+                            <h5 class="card-title">TP R seau</h5>
+                            <p class="card-text">Management d'une  quipe de cr ation pour un projet scolaire ambitieux.</p>
+                            <a href="https://docs.google.com/document/d/1CJ5yHHoUaDjQG4JpbXSBdye22ff8vTWCThTCBSmfqh4/edit?tab=t.0" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="project-img card-img-top" alt="Projet  quipe">
+                        <div class="card-body">
+                            <h5 class="card-title">TP Logiciel</h5>
+                            <p class="card-text">Management d'une  quipe de cr ation pour un projet scolaire ambitieux.</p>
+                            <a href="https://docs.google.com/document/d/1goV689zBCaxAZC32qdElKJkM2PqcXjKGOaj262SCmJA/edit?tab=t.0" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="project-card">
+                        <img src="https://docs.google.com/document/d/1lAhq0cmsqC2dEZjDbgshRWFv6DqS9TUTh773E6Jpkew/edit?usp=sharing" class="project-img card-img-top" alt="Projet  quipe">
+                        <div class="card-body">
+                            <h5 class="card-title">TP Logiciel</h5>
+                            <p class="card-text">Management d'une  quipe de cr ation pour un projet scolaire ambitieux.</p>
+                            <a href="https://docs.google.com/document/d/1goV689zBCaxAZC32qdElKJkM2PqcXjKGOaj262SCmJA/edit?tab=t.0" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+        <div class="card-body">
+                            <h5 class="card-title">TP JAVA</h5>
+                            <p class="card-text">Management d'une  quipe de cr ation pour un projet scolaire ambitieux.</p>
+                            <a href="https://docs.google.com/document/d/1Ne-F2hIKMYYfT_mk3UntMgwlg9DC0aegBOOowZE7lKI/edit?usp=sharing" class="btn btn-sm btn-primary">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+        <div class="card-body">
+                            <h5 class="card-title">TP Capture d'écran</h5>
+                            <p class="card-text">Management d'une  quipe de cr ation pour un projet scolaire ambitieux.</p>
+                            <a href="https://docs.google.com/document/d/1hF8lHcZt3QlG6Ut_En6ZrNuHnVY8ggwPXIqK6xGeQ_c/edit?usp=sharing">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+    </section>
+
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Parcours académique</h2>
+            <div class="experience-card">
+                <h4>Baccalauréat</h4>
+                <p class="text-muted">Septembre 2024 - Juin 2025 | Saint Joseph Nice</p>
+                <p>Préparation du baccalauréat avec spécialisation en création numérique et médias.</p>
+            </div>
+            <div class="experience-card">
+                <h4>Brevet des collèges</h4>
+                <p class="text-muted">Septembre 2021 - Juin 2022 | Saint Joseph Nice</p>
+                <p>Obtention du diplôme national du brevet avec mention.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Contactez-moi</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Votre nom" required="">
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Votre email" required="">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Sujet" required="">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Votre message" required=""></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                    </form>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="card border-0 shadow">
+                        <div class="card-body p-4">
+                            <h5 class="card-title">Coordonnées</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-envelope me-2"></i> Yanis.secours26@gmail.com</li>
+                                <li class="mb-2"><i class="bi bi-telephone me-2"></i> 07 83 02 16 47</li>
+                                <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> Nice, France</li>
+                            </ul>
+                            <hr>
+                            <h5 class="card-title">Réseaux sociaux</h5>
+                            <div class="d-flex">
+                                <a href="https://classy-basbousa-55df2d.netlify.app/#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                                <a href="https://classy-basbousa-55df2d.netlify.app/#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                                <a href="https://classy-basbousa-55df2d.netlify.app/#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>© 2025 Yanis Mosbah. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="https://classy-basbousa-55df2d.netlify.app/#" class="back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- Project Modals -->
+    <div class="modal fade" id="projectModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Campagne publicitaire</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="./Yanis Mosbah - Portfolio_files/photo-1467232004584-a241de8bcf5d(1)" class="img-fluid mb-3" alt="Projet détaillé">
+                    <p>Direction créative d'une campagne publicitaire complète pour le lancement d'un produit innovant sur le marché. J'ai supervisé une équipe de 5 personnes et coordonné tous les aspects du projet, de la conception à la production.</p>
+                    <p>La campagne a inclus la création de supports print, de contenu digital et une stratégie de médias sociaux qui a engendré une augmentation de 35% de la notoriété de la marque.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="projectModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Design d'interface</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="./Yanis Mosbah - Portfolio_files/photo-1519389950473-47ba0277781c(1)" class="img-fluid mb-3" alt="Projet détaillé">
+                    <p>Conception et design d'une interface utilisateur intuitive pour une application mobile de gestion de tâches. J'ai travaillé en étroite collaboration avec les développeurs pour créer une expérience utilisateur fluide et esthétique.</p>
+                    <p>Le design final a été salué pour sa simplicité d'utilisation et son aspect visuel attrayant, conduisant à une augmentation de 40% des téléchargements de l'application.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="projectModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Événement digital</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="./Yanis Mosbah - Portfolio_files/photo-1542744094-3a31f272c490(1)" class="img-fluid mb-3" alt="Projet détaillé">
+                    <p>Organisation complète d'un événement digital rassemblant plus de 500 participants. J'ai géré tous les aspects de l'événement, de la planification initiale à la promotion, en passant par la coordination des intervenants et la modération en direct.</p>
+                    <p>L'événement a reçu des retours exceptionnellement positifs, avec 92% des participants déclarant qu'ils assisteraient à nouveau à un événement similaire.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./Yanis Mosbah - Portfolio_files/bootstrap.bundle.min.js.téléchargement"></script>
+    <script>
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.pageYOffset > 50) {
+                navbar.style.padding = '0.5rem 0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '1rem 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+        
+        // CV Download
+        document.getElementById('downloadCV').addEventListener('click', function() {
+            // Create a virtual anchor element to trigger download
+            const a = document.createElement('a');
+            a.href = 'CV_2025-09-03_Yanis_Mosbah.pdf'; // This would be the actual path to your CV file
+            a.download = 'CV_Yanis_Mosbah.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Je vous répondrai très rapidement.');
+            this.reset();
+        });
+    </script>
+
+</body></html>
